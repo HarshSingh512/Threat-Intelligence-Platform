@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+saved_analyses/
+analysis_stats.json

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitachi Systems - Threat Intelligence Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <img src="{{ url_for('static', filename='Hitachi.png') }}" alt="HSI Logo" class="logo">
+            <h1>HSI Threat Intelligence Platform</h1>
+        </header>
+
+        <main>
+            <!-- Statistics Container (mapped to .total-analyses styles) -->
+            <div class="stats-container total-analyses" id="statsContainer">
+                <p id="statsText">Loading statistics...</p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Enter IP address, domain, or file hash...">
+                <button id="analyzeBtn">
+                    <i class="fas fa-search"></i>
+                    Analyze
+                </button>
+            </div>
+
+            <!-- Data Type Indicator -->
+            <div class="data-type-indicator" id="dataTypeIndicator" style="display: none;">
+                <span id="dataTypeText"></span>
+            </div>
+
+            <!-- File Upload Section -->
+            <div class="upload-section">
+                <h3><i class="fas fa-upload"></i> File Upload Analysis</h3>
+                <div class="upload-container">
+                    <form id="fileUploadForm" enctype="multipart/form-data">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="fileInput" name="file"
+                                accept=".exe,.dll,.zip,.rar,.pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.gif,.bat,.scr,.com,.pif">
+                            <label for="fileInput" class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Choose File to Analyze
+                            </label>
+                            <span id="fileName" class="file-name"></span>
+                        </div>
+                        <button type="submit" id="uploadBtn" class="upload-btn" disabled>
+                            <i class="fas fa-upload"></i>
+                            Upload & Analyze
+                        </button>
+                    </form>
+                    <div class="upload-info">
+                        <p><i class="fas fa-info-circle"></i> Max file size: 32MB | Supported formats: EXE, DLL, ZIP,
+                            RAR, PDF, DOC, images, scripts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <div id="verdictBadge" class="verdict-badge" style="display:none;"></div>
+                    <div class="action-buttons">
+                        <button id="downloadReportBtn" class="download-btn">
+                            <i class="fas fa-download"></i>
+                            Download Report
+                        </button>
+                        <button id="clearResultsBtn" class="clear-btn">
+                            <i class="fas fa-trash"></i>
+                            Clear Results
+                        </button>
+                    </div>
+                </div>
+                <div id="resultsContent"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created and Managed by SOC-TEAM</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="overlay" id="loadingOverlay" style="display: none;">
+        <div class="loader"></div>
+        <p id="loadingText">Analyzing...</p>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h3>Error</h3>
+            <p id="errorMessage">An error occurred.</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
